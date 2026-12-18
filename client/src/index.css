@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-paper;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-lg border border-line bg-white p-4 sm:p-5;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium;
+  }
+  .input {
+    @apply w-full rounded-md border border-line bg-white px-3 py-2 text-base placeholder:text-ink/40 focus:border-brand sm:text-sm;
+  }
+  .btn {
+    @apply inline-flex min-h-[42px] items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-dark;
+  }
+  .btn-outline {
+    @apply border border-line bg-white hover:bg-paper;
+  }
+  .btn-danger {
+    @apply border border-danger/30 bg-danger-soft text-danger hover:bg-danger/10;
+  }
+  .error-text {
+    @apply mt-1 text-sm text-danger;
+  }
+}
+
+/* The live segment of the booking tracker. Static when the user prefers reduced motion. */
+@keyframes sweep {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.tracker-live {
+  background: linear-gradient(90deg, #0a7d5a 0%, #0a7d5a 35%, #7fd1b5 50%, #0a7d5a 65%, #0a7d5a 100%);
+  background-size: 200% 100%;
+  animation: sweep 2.4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tracker-live { animation: none; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
+
+@keyframes toast-enter {
+  from { transform: translateY(-8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.animate-enter { animation: toast-enter 0.2s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter { animation: none; }
+}
+
+/* Keep SweetAlert above the sidebar drawer and match the app font. */
+.swal2-container { z-index: 100 !important; }
+html { -webkit-text-size-adjust: 100%; }
